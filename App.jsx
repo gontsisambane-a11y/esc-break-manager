@@ -1097,7 +1097,7 @@ function ManagerView({ data, reload, onLogout, centreOpen, currentUser, submissi
 }
 
 // ── MGR: OVERVIEW ─────────────────────────────────────────────────────
-function MgrOverview({ reps, activeBreaks, hLimit, maxOut, reload, fire, settings, centreOpen, onAdmin=0, adminLimit=1 }) {
+function MgrOverview({ reps, activeBreaks, hLimit, maxOut, reload, fire, settings, centreOpen, onAdmin=0, adminLimit=1, canResetHealthBreak=true }) {
   const [oooModal, setOooModal] = useState(null);
   const [peakOverride, setPeakOverride] = useState({});
 
@@ -1184,7 +1184,7 @@ function MgrOverview({ reps, activeBreaks, hLimit, maxOut, reload, fire, setting
             {isOOO&&<button onClick={()=>handleClear(rep)} style={{padding:"5px 9px",borderRadius:7,border:"1.5px solid #c8a8e0",background:DS.accentDim,cursor:"pointer",fontSize:11,color:"#7a1a5c",fontWeight:600}}>Clear</button>}
             {!isBreak&&!isOOO&&!isOff&&<button onClick={()=>setOooModal(rep)} style={{padding:"5px 9px",borderRadius:7,border:"1.5px solid #ebebeb",background:DS.bgSurf,cursor:"pointer",fontSize:10,color:DS.textMut}}>Mark Out</button>}
             {settings.peak_mode&&rep.status==="health"&&<button onClick={()=>handleOverridePeak(rep)} style={{padding:"4px 8px",borderRadius:6,border:"1.5px solid #f0ad4e",background:DS.amberDim,cursor:"pointer",fontSize:10,color:DS.amber}}>Override</button>}
-            {!isOff&&<button onClick={()=>resetBalance(rep)} style={{padding:"4px 8px",borderRadius:6,border:"1.5px solid #f5b7b1",background:DS.redDim,cursor:"pointer",fontSize:10,color:DS.red}}>Reset Breaks</button>}
+            {!isOff&&canResetHealthBreak&&<button onClick={()=>resetBalance(rep)} style={{padding:"4px 8px",borderRadius:6,border:"1.5px solid #f5b7b1",background:DS.redDim,cursor:"pointer",fontSize:10,color:DS.red}}>Reset Breaks</button>}
           </div>
         </div>
       </div>
@@ -6514,7 +6514,7 @@ function TeamLeadView({ currentUser, data, reload, onLogout }) {
         {tab==="overview"&&(
           <>
             <TodaysRoster reps={reps}/>
-            <MgrOverview reps={reps} activeBreaks={activeBreaks} hLimit={settings.peak_mode?1:2} maxOut={settings.custom_limit??Math.max(2,Math.floor(reps.filter(r=>!["off","pto","sick"].includes(r.status)).length*0.3))} reload={reload} fire={fire} settings={settings} centreOpen={true} onAdmin={onAdmin} adminLimit={settings.admin_limit??2} readOnly={true}/>
+            <MgrOverview reps={reps} activeBreaks={activeBreaks} hLimit={settings.peak_mode?1:2} maxOut={settings.custom_limit??Math.max(2,Math.floor(reps.filter(r=>!["off","pto","sick"].includes(r.status)).length*0.3))} reload={reload} fire={fire} settings={settings} centreOpen={true} onAdmin={onAdmin} adminLimit={settings.admin_limit??2} readOnly={true} canResetHealthBreak={true}/>
           </>
         )}
         {tab==="requests"&&<MgrRequests adHoc={adHoc} swaps={swaps} reps={reps} reload={reload} fire={fire} settings={settings}/>}
