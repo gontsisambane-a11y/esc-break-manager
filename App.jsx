@@ -4029,7 +4029,7 @@ const HUB_TEAM = [
   {name:"Gontsi Sambane",ext:"9329"},{name:"Andrea Burtman",ext:"1080"},
   {name:"Leah Lopez",ext:"1088"},{name:"Rebecca Jaffier",ext:"9044"},
   {name:"Jordan DiDonato",ext:"9299"},{name:"Heather Baker",ext:"9307"},
-  {name:"Amanda Beydoun",ext:"9308"},{name:"Kelly Perez",ext:"9314"},
+  {name:"Amanda Beydoun",ext:"9308"},
   {name:"Marcel Matthee",ext:"9316"},{name:"Deonte Epps",ext:"9320"},
   {name:"Lungile Cewu",ext:"9330"},{name:"Darryl Shipman",ext:"9331"},
   {name:"Rickey Jones",ext:"9337"},{name:"Likhona Nyumbeka",ext:"9340"},
