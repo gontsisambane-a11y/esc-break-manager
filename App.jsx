@@ -799,7 +799,7 @@ function LoginScreen({ onSelect, reps, users=[] }) {
   const filtered=reps.filter(r=>r.name&&r.name.toLowerCase().includes(search.toLowerCase()));
 
   const tryMgrLogin = async () => {
-    const user = users.find(u=>u.username===username&&u.pin===pin&&u.role==="management");
+    const user = users.find(u=>u.username===username.trim().toLowerCase()&&u.pin===pin&&u.role==="management");
     const legacyOk = !username && pin===MANAGER_PIN;
 
     // Check lockout
@@ -826,7 +826,7 @@ function LoginScreen({ onSelect, reps, users=[] }) {
   };
 
   const tryTeamLeadLogin = async () => {
-    const user = users.find(u=>u.username===username&&u.pin===pin&&u.role==="team_lead");
+    const user = users.find(u=>u.username===username.trim().toLowerCase()&&u.pin===pin&&u.role==="team_lead");
     if(user){
       await sbPatch("app_users",user.id,{failed_attempts:0,locked_until:null}).catch(()=>{});
       onSelect("team_lead",null,user);
@@ -834,8 +834,8 @@ function LoginScreen({ onSelect, reps, users=[] }) {
   };
 
   const tryClientLogin = async () => {
-    const user = users.find(u=>u.username===username&&u.pin===pin&&u.role==="client");
-    const found = users.find(u=>u.username===username&&u.role==="client");
+    const user = users.find(u=>u.username===username.trim().toLowerCase()&&u.pin===pin&&u.role==="client");
+    const found = users.find(u=>u.username===username.trim().toLowerCase()&&u.role==="client");
 
     if(found?.locked_until && new Date(found.locked_until) > new Date()){
       setPinErr(true);
